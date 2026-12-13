@@ -2,6 +2,14 @@
 
 This repository contains my machine learning course lab submissions and course project.
 
+## Student and course details
+
+- **Student name:** Dhruvi Yogeshbhai MISTRY
+- **School year:** ESILV Year 4
+- **Subject:** Machine Learning
+- **Specialization:** Cybersecurity and Cloud Computing
+- **Group:** CCC2
+
 ## Lab submissions
 
 All lab files are inside the [TD Lab 1 to 6 folder](TD%20Lab%201%20to%206/).
