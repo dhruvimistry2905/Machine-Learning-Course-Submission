@@ -24,7 +24,7 @@ All lab files are inside the [TD Lab 1 to 6 folder](TD%20Lab%201%20to%206/).
 
 ## Machine learning project
 
-A copy of the course project files is available in the [machine learning folder](machine%20learning/). Start with its [project README](machine%20learning/README.md).
+A copy of the course project files is available in the [Machine Learning Final Project folder](Machine%20Learning%20Final%20Project/). Start with its [project README](Machine%20Learning%20Final%20Project/README.md).
 
 [Open the original Machine Learning Project repository](https://github.com/Joseph-RAYAR/machine-learning-project)
 
@@ -32,3 +32,4 @@ A copy of the course project files is available in the [machine learning folder]
 
 - Lab 1 is provided as a RAR archive; download it to view its contents.
 - The lab documents are Word files and can be opened in Microsoft Word or a compatible document viewer.
+
