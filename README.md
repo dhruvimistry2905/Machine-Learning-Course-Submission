@@ -1,0 +1,24 @@
+# Machine Learning Course Submission
+
+This repository contains my machine learning course lab submissions. The files below are available directly from this homepage for review.
+
+## Lab submissions
+
+| Lab | Submission |
+| --- | --- |
+| Lab 1 | [Lab 1 exercise archive (RAR)](Lab_1%20Exercise.rar) |
+| Lab 2 | [Lab 2 submission (DOCX)](LAB_02_Dhruvi_yogeshbhai_mistry%20(1).docx) |
+| Lab 3 | [Lab 3: Machine Learning (DOCX)](LAB3_machine_learning.docx) |
+| Lab 4 | [Lab 4 submission (DOCX)](LAB4%20submission.docx) |
+| Lab 6 | [Lab 6 final report (DOCX)](LAB6_Final_Report.docx) |
+
+## Machine learning project
+
+The course project is available in its own repository:
+
+[Open the Machine Learning Project](https://github.com/Joseph-RAYAR/machine-learning-project)
+
+## Review notes
+
+- Lab 1 is provided as a RAR archive; download it to view its contents.
+- The lab documents are Word files and can be opened in Microsoft Word or a compatible document viewer.
