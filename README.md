@@ -1,16 +1,18 @@
 # Machine Learning Course Submission
 
-This repository contains my machine learning course lab submissions. The files below are available directly from this homepage for review.
+This repository contains my machine learning course lab submissions. Open the folder below to access all lab files.
 
 ## Lab submissions
 
+[Open the TD Lab 1 to 6 folder](TD%20Lab%201%20to%206/)
+
 | Lab | Submission |
 | --- | --- |
-| Lab 1 | [Lab 1 exercise archive (RAR)](Lab_1%20Exercise.rar) |
-| Lab 2 | [Lab 2 submission (DOCX)](LAB_02_Dhruvi_yogeshbhai_mistry%20(1).docx) |
-| Lab 3 | [Lab 3: Machine Learning (DOCX)](LAB3_machine_learning.docx) |
-| Lab 4 | [Lab 4 submission (DOCX)](LAB4%20submission.docx) |
-| Lab 6 | [Lab 6 final report (DOCX)](LAB6_Final_Report.docx) |
+| Lab 1 | [Lab 1 exercise archive (RAR)](TD%20Lab%201%20to%206/Lab_1%20Exercise.rar) |
+| Lab 2 | [Lab 2 submission (DOCX)](TD%20Lab%201%20to%206/LAB_02_Dhruvi_yogeshbhai_mistry%20(1).docx) |
+| Lab 3 | [Lab 3: Machine Learning (DOCX)](TD%20Lab%201%20to%206/LAB3_machine_learning.docx) |
+| Lab 4 | [Lab 4 submission (DOCX)](TD%20Lab%201%20to%206/LAB4%20submission.docx) |
+| Lab 6 | [Lab 6 final report (DOCX)](TD%20Lab%201%20to%206/LAB6_Final_Report.docx) |
 
 ## Machine learning project
 
