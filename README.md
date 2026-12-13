@@ -29,6 +29,84 @@ The project files, reports, source code, and web app are in the [Machine Learnin
 
 [View the original project repository](https://github.com/Joseph-RAYAR/machine-learning-project)
 
+### Project structure
+
+```text
+Machine Learning Final Project/
+├── ai_governance/
+│   ├── AI_AUDIT.md
+│   ├── CONTRIBUTIONS.md
+│   └── PROMPT_LOG.md
+├── notebooks/
+│   └── .gitkeep
+├── report/
+│   ├── figures/
+│   │   ├── esilv_logo.png
+│   │   ├── week2_baseline_calibration.png
+│   │   ├── week2_baseline_pr_roc.png
+│   │   ├── week2_class_balance.png
+│   │   ├── week2_correlation_top20.png
+│   │   ├── week2_shortcut_bias_audit.png
+│   │   ├── week3_feature_selection.png
+│   │   ├── week3_pr_calibration_comparison.png
+│   │   ├── week3_shortcut_ablation_comparison.png
+│   │   ├── week4_confusion_error_analysis.png
+│   │   ├── week4_shap_summary.png
+│   │   └── week4_test_calibration_and_pr.png
+│   ├── Presentation_Group_RAYAR_Mistry.pdf
+│   ├── Presentation_Group_RAYAR_Mistry.pptx
+│   ├── Report_Group_RAYAR_Mistry.md
+│   ├── Report_Group_RAYAR_Mistry.pdf
+│   ├── Report_Group_RAYAR_Mistry.tex
+│   ├── Week_2_Data_Prep_and_Baseline_Report.md
+│   ├── Week_2_Data_Prep_and_Baseline_Report.pdf
+│   ├── Week_3_Model_Development_and_Experiments_Report.md
+│   ├── Week_3_Model_Development_and_Experiments_Report.pdf
+│   ├── week2_baseline_metrics.csv
+│   ├── week2_baseline_summary.md
+│   ├── week2_eda_summary.json
+│   ├── week2_eda_summary.md
+│   ├── week3_advanced_metrics.csv
+│   ├── week3_advanced_summary.md
+│   ├── week3_all_models_comparison.csv
+│   ├── week3_automl_best_params.json
+│   ├── week3_automl_v01_metrics.csv
+│   ├── week3_automl_v01_summary.md
+│   ├── week3_feature_selection.csv
+│   ├── week3_feature_selection_summary.md
+│   ├── week3_selected_features.json
+│   ├── week4_error_analysis.json
+│   ├── week4_shap_top_features.json
+│   └── week4_test_metrics_with_ci.csv
+├── src/
+│   ├── __init__.py
+│   ├── advanced_models.py
+│   ├── automl_v01.py
+│   ├── baselines.py
+│   ├── data_prep.py
+│   ├── eda_audit.py
+│   ├── feature_selection.py
+│   ├── metrics_utils.py
+│   └── week4_final_eval.py
+├── web_app/
+│   ├── artifacts/
+│   │   └── phishing_url_bundle.joblib
+│   ├── static/
+│   │   └── index.html
+│   ├── README.md
+│   ├── app.py
+│   ├── requirements.txt
+│   ├── train_web_model.py
+│   └── url_features.py
+├── .gitignore
+├── PROJECT BRIEF  GOVERNANCE POLICY.pdf
+├── Project-Guidelines-ML-2026.pdf
+├── README.md
+├── Step_1_Project_Specification.docx
+├── Step_1_Project_Specification.pdf
+└── requirements.txt
+```
+
 ## File formats
 
 - Lab 1 is a RAR archive; download it to view its contents.
