@@ -53,6 +53,7 @@ Machine Learning Final Project/
 │   │   ├── week4_confusion_error_analysis.png
 │   │   ├── week4_shap_summary.png
 │   │   └── week4_test_calibration_and_pr.png
+│   ├── .gitkeep
 │   ├── Presentation_Group_RAYAR_Mistry.pdf
 │   ├── Presentation_Group_RAYAR_Mistry.pptx
 │   ├── Report_Group_RAYAR_Mistry.md
@@ -77,7 +78,8 @@ Machine Learning Final Project/
 │   ├── week3_selected_features.json
 │   ├── week4_error_analysis.json
 │   ├── week4_shap_top_features.json
-│   └── week4_test_metrics_with_ci.csv
+│   ├── week4_test_metrics_with_ci.csv
+│   └── week4_test_summary.md
 ├── src/
 │   ├── __init__.py
 │   ├── advanced_models.py
@@ -111,4 +113,5 @@ Machine Learning Final Project/
 
 - Lab 1 is a RAR archive; download it to view its contents.
 - The lab submissions are DOCX files and can be opened in Microsoft Word or a compatible viewer.
+
 
