@@ -1,0 +1,109 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{float}
+
+\definecolor{esilvmaroon}{RGB}{107,29,69}
+\hypersetup{colorlinks=true, linkcolor=esilvmaroon, urlcolor=esilvmaroon, citecolor=esilvmaroon}
+
+\title{\textbf{\color{esilvmaroon}Automated Phishing URL \& Malicious Domain Detection Using Lexical, Structural, and Webpage Telemetry Features}}
+\author{Joseph RAYAR (Modules M1 \& M3) \and Dhruvi Mistry (Modules M2 \& M4) \\ ESILV A4 --- Cybersecurity \& Cloud Computing (CCC2)}
+\date{Academic Year 2026--2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Traditional enterprise blocklists react only after phishing domains have already harvested credentials. This study builds a reproducible, leakage-free Machine Learning pipeline on the PhiUSIIL Phishing URL Dataset ($235{,}795$ instances, $54$ features) comparing fast pre-click URL-only screening against full HTML/DOM inspection. Under a domain-grouped $70\%/15\%/15\%$ split, training-only audits revealed a severe structural shortcut bias: $100.00\%$ of legitimate URLs share $\text{URLSimilarityIndex}=100.0$, $\text{IsHTTPS}=1$, and a \texttt{www.} prefix. Across four progressive stages---Week 2 baselines, AutoML v0.1, Filter/Wrapper/Embedded feature selection, and GBDTs, OOF Stacking, plus out-of-course TabularResNet (Gorishniy et al., 2021)---we benchmark all models across three feature tracks. On the held-out Test set ($35{,}174$ URLs) without \texttt{URLSimilarityIndex}, our Stacking Ensemble reaches $\text{PR-AUC}=0.99943$ ($95\%$ CI $[0.99920, 0.99963]$), $\text{F1}=0.99785$ ($[0.99736, 0.99835]$), and reduces False Negatives by $54.3\%$ ($129 \to 59$), while TreeSHAP explains key threat indicators.
+\end{abstract}
+
+\section{Business Scope and Cybersecurity Motivation}
+Enterprise Security Operations Centers (SOCs) and Secure Web Gateways (SWGs) require real-time classifiers to block zero-day phishing links proactively while enforcing ultra-low false alarms ($\text{FPR} \le 1\%$), calibrated probabilities ($\text{Brier Score}$), pre-click safety without fetching untrusted HTML, and auditable explanations via TreeSHAP.
+
+\section{Problem Formalisation and Methods}
+\subsection{Formal Task and Feature Regimes}
+Given tabular vector $x_i \in \mathbb{R}^d$, we estimate $P(Y_i = 1 \mid x_i) \in [0, 1]$, where $Y_i = 1$ denotes \textit{Phishing} ($42.81\%$) and $Y_i = 0$ denotes \textit{Legitimate} ($57.19\%$) across three tracks: \textbf{Shortcut-Ablated URL-Only} ($21$ lexical features), \textbf{Standard URL-Only} ($22$ features), and \textbf{Full Tabular} ($50$ numeric + categorical \texttt{TLD}).
+
+\subsection{Algorithm Progression and Limitations}
+\begin{enumerate}
+    \item \textbf{Week 2 Baselines}: Dummy Majority-Class, Domain Heuristic ($\text{IsHTTPS}=0 \lor \text{IsDomainIP}=1$), and L2 Logistic Regression ($C=1.0$). Limitation: linear boundary misses non-linear feature interactions.
+    \item \textbf{Week 3 AutoML v0.1}: Decision Tree ($\texttt{max\_depth}=8, \texttt{min\_samples\_leaf}=20$ ablated; $20, 5$ standard/full), distance-weighted k-NN ($k=15$, brute Euclidean; omitted on sparse one-hot \texttt{TLD} track), calibrated Nystroem RBF-SVM ($\texttt{n\_components}=150$ + primal \texttt{LinearSVC(dual=False)} + 3-fold Platt scaling avoiding $O(n^3)$ exact kernel scaling), and Random Forest ($150$ trees).
+    \item \textbf{Week 3 Feature Selection}: Filter (MI, mRMR), Wrapper (RFE), Embedded (Lasso \texttt{l1\_ratio=1.0}, RF impurity) cutting dimensions $21 \to 12$ ($42.9\%$) and $50 \to 20$ ($60.0\%$).
+    \item \textbf{Advanced GBDTs, Stacking \& Out-of-Course Deep Learning}: Tuned LightGBM ($300$ trees, $\texttt{lr}=0.06$, $\texttt{num\_leaves}=63$), XGBoost ($\texttt{max\_depth}=6$, $\texttt{tree\_method}=\texttt{hist}$), domain-grouped OOF Stacking Ensemble, and \textbf{TabularResNet} (Gorishniy et al., NeurIPS 2021) with two $\texttt{BatchNorm1d}\to\texttt{SiLU}\to\texttt{Dropout}(0.2)\to\texttt{Linear}$ residual blocks, \texttt{AdamW}, cosine annealing, and internal early stopping.
+\end{enumerate}
+
+\section{Methodology: Data Audit, Leakage Control \& Feature Selection}
+PhiUSIIL (UCI ID 967; Prasad \& Chandra, 2024) contains $235{,}795$ instances, $0$ missing values, and $220{,}086$ unique domains ($5{,}526$ multi-URL domains). Raw identifiers (\texttt{FILENAME}, \texttt{URL}, \texttt{Domain}, \texttt{Title}) were excluded and \texttt{TLD} ($695$ strings) was encoded strictly inside \texttt{ColumnTransformer} (\texttt{min\_frequency=50}). Domain-grouped stratified splitting ($\texttt{random\_state}=42$) enforced zero domain overlap across Train ($164{,}658$), Validation ($35{,}963$), and Test ($35{,}174$). Train-only EDA detected collinearity (\texttt{URLLength} vs.\ \texttt{NoOfLettersInURL}, $r=0.9731$) and structural shortcut bias ($100.00\%$ legitimate URLs share $\text{URLSimilarityIndex}=100.0$, $\text{IsHTTPS}=1$, \texttt{www.}). On Validation, \texttt{Embedded\_RF} reduced $21 \to 12$ ablated features while retaining $\text{PR-AUC}=0.99919$ and $\text{F1}=0.99618$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/week2_shortcut_bias_audit.png}
+\caption{Train-split structural shortcut-bias audit on PhiUSIIL.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/week3_feature_selection.png}
+\caption{Week 3 feature selection trade-off across both feature tracks.}
+\end{figure}
+
+\section{Cross-Stage Model Comparison and Final Test Results}
+Comparing 5-fold CV vs.\ Validation across Weeks 2--3 on Shortcut-Ablated URL-Only shows tight generalization without overfitting: Dummy ($\text{PR-AUC}=0.42673$ vs.\ $0.43759$), Heuristic ($0.72291$ vs.\ $0.70780$), LogReg ($0.99869$ vs.\ $0.99866$), Decision Tree ($0.99760$ vs.\ $0.99731$), k-NN ($0.99710$ vs.\ $0.99745$), Nystroem SVM ($0.99888$ vs.\ $0.99896$), Random Forest ($0.99905$ vs.\ $0.99907$), TabularResNet ($0.99884$ vs.\ $0.99874$), LightGBM ($0.99900$ vs.\ $0.99902$), XGBoost ($0.99907$ vs.\ $0.99909$), and Stacking ($0.99902$ vs.\ $0.99913$).
+
+\begin{table}[H]
+\centering
+\small
+\caption{Held-out Test evaluation ($35{,}174$ URLs) on Shortcut-Ablated URL-Only (21 features) with 1,000-resample 95\% bootstrap CIs.}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model} & \textbf{PR-AUC [95\% CI]} & \textbf{F1 [95\% CI]} & \textbf{Rec@FPR$\le$1\%} & \textbf{Brier} \\
+\midrule
+Dummy Majority-Class & 0.42486 [0.419, 0.430] & 0.00000 [0.000, 0.000] & 0.00000 & 0.42486 \\
+L2 Logistic Regression & 0.99904 [0.9987, 0.9993] & 0.99560 [0.9949, 0.9963] & 0.99525 & 0.00328 \\
+Random Forest (Tuned) & 0.99940 [0.9992, 0.9996] & 0.99702 [0.9964, 0.9976] & 0.99692 & 0.00266 \\
+TabularResNet (Deep Learning) & 0.99917 [0.9989, 0.9994] & 0.99722 [0.9967, 0.9978] & 0.99605 & 0.00223 \\
+XGBoost (Tuned) & 0.99942 [0.9992, 0.9996] & 0.99762 [0.9971, 0.9982] & 0.99672 & 0.00186 \\
+LightGBM (Tuned) & 0.99922 [0.9989, 0.9995] & \textbf{0.99785} [0.9974, 0.9984] & \textbf{0.99712} & \textbf{0.00172} \\
+Stacking Ensemble & \textbf{0.99943} [0.9992, 0.9996] & \textbf{0.99785} [0.9974, 0.9984] & 0.99699 & 0.00175 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On Standard URL-Only ($22$ features), Stacking, LightGBM, XGBoost, and TabularResNet all achieve $\text{F1}=0.99983$ and $\text{Brier}=0.00014$; on Full Tabular ($50+\texttt{TLD}$), LightGBM and Stacking reach $\text{PR-AUC}=1.00000$ and $\text{F1}=1.00000$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/week4_test_calibration_and_pr.png}
+\caption{Held-out Test zoomed PR curves and probability calibration (Shortcut-Ablated URL-Only).}
+\end{figure}
+
+\section{Discussion, Error Analysis, Explainability and Conclusion}
+Stacking cuts False Negatives by $54.3\%$ ($129 \to 59$) vs.\ Logistic Regression while maintaining $5$ False Positives ($\text{FPR}=0.025\%$). Crucially, $100.0\%$ of remaining False Negatives use HTTPS ($\text{IsHTTPS}=1$) and are short ($28.34$ vs.\ $45.83$ mean chars). TreeSHAP confirms \texttt{URLSimilarityIndex} ($10.803$) dominates Full Tabular predictions, whereas Shortcut-Ablated decisions rely on interpretable lexical cues (\texttt{IsHTTPS} $4.626$, \texttt{LetterRatioInURL} $2.245$, \texttt{NoOfOtherSpecialCharsInURL} $1.697$, \texttt{DomainLength} $1.614$). Overall, our leakage-free pipeline achieves near-optimal pre-click phishing detection, paired with a standalone FastAPI scanner (\texttt{web\_app/}) and reproducible governance logs.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/week4_confusion_error_analysis.png}
+\caption{Test confusion matrices comparing L2 Logistic Regression (129 FN) vs.\ Stacking Ensemble (59 FN).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/week4_shap_summary.png}
+\caption{TreeSHAP global feature importance on Shortcut-Ablated URL-Only (left) and Full Tabular (right).}
+\end{figure}
+
+\begin{thebibliography}{9}
+\bibitem{prasad2024} Prasad, A., \& Chandra, S. (2024). PhiUSIIL: A diverse security profile empowered phishing URL detection framework. \textit{Computers \& Security}, 136, 103545.
+\bibitem{gorishniy2021} Gorishniy, Y., Rubachev, I., Khrulkov, V., \& Babenko, A. (2021). Revisiting Deep Learning Models for Tabular Data. \textit{NeurIPS}, 34, 18932--18943.
+\bibitem{lundberg2017} Lundberg, S. M., \& Lee, S.-I. (2017). A unified approach to interpreting model predictions. \textit{NeurIPS}, 30, 4765--4774.
+\bibitem{ruta2025} Ruta, D., et al. (2025). ChatGPT for Univariate Statistics: Validation of AI-Assisted Data Analysis in Healthcare Research. \textit{JMIR}, PMC11845875.
+\end{thebibliography}
+
+\end{document}

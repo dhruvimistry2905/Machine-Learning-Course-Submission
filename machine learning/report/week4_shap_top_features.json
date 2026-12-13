@@ -1,0 +1,30 @@
+{
+  "URL-Only (No URLSimilarityIndex, 21 num)": {
+    "IsHTTPS": 4.62553,
+    "LetterRatioInURL": 2.24462,
+    "NoOfOtherSpecialCharsInURL": 1.69675,
+    "DomainLength": 1.61406,
+    "URLLength": 0.85775,
+    "NoOfDegitsInURL": 0.69412,
+    "SpacialCharRatioInURL": 0.60707,
+    "TLDLegitimateProb": 0.50872,
+    "DegitRatioInURL": 0.45332,
+    "NoOfLettersInURL": 0.40732,
+    "NoOfSubDomain": 0.37948,
+    "CharContinuationRate": 0.35722
+  },
+  "Full Tabular (50 num + TLD)": {
+    "URLSimilarityIndex": 10.80337,
+    "LineOfCode": 2.27527,
+    "IsHTTPS": 1.30894,
+    "NoOfExternalRef": 1.20826,
+    "NoOfSelfRef": 0.84936,
+    "NoOfOtherSpecialCharsInURL": 0.31252,
+    "NoOfImage": 0.3021,
+    "HasSocialNet": 0.28026,
+    "LargestLineLength": 0.2127,
+    "NoOfJS": 0.19441,
+    "NoOfSubDomain": 0.17659,
+    "NoOfCSS": 0.11338
+  }
+}

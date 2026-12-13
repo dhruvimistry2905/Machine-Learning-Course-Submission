@@ -1,0 +1,31 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Byte-compiled / cache files
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Raw & intermediate datasets (downloaded via script; keep repo lightweight)
+data/raw/
+data/processed/
+*.csv
+!report/*.csv
+*.parquet
+*.zip
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+~$*.docx
+~$*.pptx
+~$*.xlsx

@@ -1,10 +1,10 @@
 # Machine Learning Course Submission
 
-This repository contains my machine learning course lab submissions. Open the folder below to access all lab files.
+This repository contains my machine learning course lab submissions and course project.
 
 ## Lab submissions
 
-[Open the TD Lab 1 to 6 folder](TD%20Lab%201%20to%206/)
+All lab files are inside the [TD Lab 1 to 6 folder](TD%20Lab%201%20to%206/).
 
 | Lab | Submission |
 | --- | --- |
@@ -16,9 +16,9 @@ This repository contains my machine learning course lab submissions. Open the fo
 
 ## Machine learning project
 
-The course project is available in its own repository:
+A copy of the course project files is available in the [machine learning folder](machine%20learning/). Start with its [project README](machine%20learning/README.md).
 
-[Open the Machine Learning Project](https://github.com/Joseph-RAYAR/machine-learning-project)
+[Open the original Machine Learning Project repository](https://github.com/Joseph-RAYAR/machine-learning-project)
 
 ## Review notes
 

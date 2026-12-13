@@ -1,0 +1,128 @@
+{
+  "L2 Logistic Regression": {
+    "confusion_matrix": {
+      "tn": 20228,
+      "fp": 2,
+      "fn": 129,
+      "tp": 14815
+    },
+    "fn_https_rate": 1.0,
+    "tp_https_rate": 0.4762,
+    "fn_mean_profile": {
+      "IsHTTPS": 1.0,
+      "URLLength": 30.5039,
+      "DomainLength": 22.9225,
+      "NoOfSubDomain": 1.5194,
+      "DegitRatioInURL": 0.0194,
+      "SpacialCharRatioInURL": 0.068
+    },
+    "tp_mean_profile": {
+      "IsHTTPS": 0.4762,
+      "URLLength": 45.8919,
+      "DomainLength": 24.6992,
+      "NoOfSubDomain": 1.1529,
+      "DegitRatioInURL": 0.0636,
+      "SpacialCharRatioInURL": 0.0839
+    },
+    "fp_mean_profile": {
+      "IsHTTPS": 1.0,
+      "URLLength": 49.5,
+      "DomainLength": 42.5,
+      "NoOfSubDomain": 1.0,
+      "DegitRatioInURL": 0.0,
+      "SpacialCharRatioInURL": 0.1105
+    },
+    "tn_mean_profile": {
+      "IsHTTPS": 1.0,
+      "URLLength": 26.197,
+      "DomainLength": 19.197,
+      "NoOfSubDomain": 1.157,
+      "DegitRatioInURL": 0.0022,
+      "SpacialCharRatioInURL": 0.0484
+    }
+  },
+  "XGBoost (Tuned)": {
+    "confusion_matrix": {
+      "tn": 20225,
+      "fp": 5,
+      "fn": 66,
+      "tp": 14878
+    },
+    "fn_https_rate": 1.0,
+    "tp_https_rate": 0.4784,
+    "fn_mean_profile": {
+      "IsHTTPS": 1.0,
+      "URLLength": 28.8939,
+      "DomainLength": 21.5758,
+      "NoOfSubDomain": 1.303,
+      "DegitRatioInURL": 0.0154,
+      "SpacialCharRatioInURL": 0.0575
+    },
+    "tp_mean_profile": {
+      "IsHTTPS": 0.4784,
+      "URLLength": 45.8339,
+      "DomainLength": 24.6977,
+      "NoOfSubDomain": 1.1554,
+      "DegitRatioInURL": 0.0635,
+      "SpacialCharRatioInURL": 0.0838
+    },
+    "fp_mean_profile": {
+      "IsHTTPS": 1.0,
+      "URLLength": 33.0,
+      "DomainLength": 26.0,
+      "NoOfSubDomain": 1.2,
+      "DegitRatioInURL": 0.0346,
+      "SpacialCharRatioInURL": 0.0628
+    },
+    "tn_mean_profile": {
+      "IsHTTPS": 1.0,
+      "URLLength": 26.1976,
+      "DomainLength": 19.1976,
+      "NoOfSubDomain": 1.1569,
+      "DegitRatioInURL": 0.0022,
+      "SpacialCharRatioInURL": 0.0484
+    }
+  },
+  "Stacking Ensemble (LR+RF+LGBM+XGB)": {
+    "confusion_matrix": {
+      "tn": 20225,
+      "fp": 5,
+      "fn": 59,
+      "tp": 14885
+    },
+    "fn_https_rate": 1.0,
+    "tp_https_rate": 0.4787,
+    "fn_mean_profile": {
+      "IsHTTPS": 1.0,
+      "URLLength": 28.339,
+      "DomainLength": 21.1017,
+      "NoOfSubDomain": 1.2542,
+      "DegitRatioInURL": 0.0149,
+      "SpacialCharRatioInURL": 0.0569
+    },
+    "tp_mean_profile": {
+      "IsHTTPS": 0.4787,
+      "URLLength": 45.8281,
+      "DomainLength": 24.6981,
+      "NoOfSubDomain": 1.1557,
+      "DegitRatioInURL": 0.0634,
+      "SpacialCharRatioInURL": 0.0838
+    },
+    "fp_mean_profile": {
+      "IsHTTPS": 1.0,
+      "URLLength": 40.2,
+      "DomainLength": 33.2,
+      "NoOfSubDomain": 1.4,
+      "DegitRatioInURL": 0.0272,
+      "SpacialCharRatioInURL": 0.0902
+    },
+    "tn_mean_profile": {
+      "IsHTTPS": 1.0,
+      "URLLength": 26.1958,
+      "DomainLength": 19.1958,
+      "NoOfSubDomain": 1.1569,
+      "DegitRatioInURL": 0.0022,
+      "SpacialCharRatioInURL": 0.0484
+    }
+  }
+}

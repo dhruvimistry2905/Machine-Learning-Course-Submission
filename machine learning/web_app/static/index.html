@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PhishGuard AI — Pre-Click Phishing URL Scanner</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --card: #111827;
+    --card-border: #1f2937;
+    --text: #f3f4f6;
+    --muted: #9ca3af;
+    --maroon: #8b2252;
+    --maroon-light: #be3475;
+    --danger: #ef4444;
+    --warn: #f59e0b;
+    --safe: #10b981;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at top right, #1f1229, var(--bg) 55%);
+    color: var(--text);
+    min-height: 100vh;
+  }
+  .container { max-width: 980px; margin: 0 auto; padding: 28px 18px 48px; }
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--card-border);
+    padding-bottom: 16px;
+    margin-bottom: 22px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .badge {
+    background: linear-gradient(135deg, var(--maroon), var(--maroon-light));
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.4px;
+  }
+  h1 { margin: 0; font-size: 1.45rem; }
+  .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+  .model-pill {
+    font-size: 0.8rem;
+    color: #d1d5db;
+    background: #182235;
+    border: 1px solid #2b3850;
+    padding: 6px 11px;
+    border-radius: 999px;
+  }
+  .card {
+    background: rgba(17, 24, 39, 0.9);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  }
+  .mode-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .mode-group { display: flex; gap: 8px; flex-wrap: wrap; }
+  .mode-btn {
+    background: #0f172a;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .mode-btn.active {
+    background: rgba(190, 52, 117, 0.22);
+    border-color: var(--maroon-light);
+    color: #ffffff;
+    font-weight: 600;
+  }
+  .scan-form { display: flex; gap: 10px; flex-wrap: wrap; }
+  .url-input {
+    flex: 1;
+    min-width: 240px;
+    background: #090e1a;
+    color: var(--text);
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 13px 15px;
+    font-size: 0.98rem;
+    font-family: Consolas, monospace;
+    outline: none;
+  }
+  .url-input:focus { border-color: var(--maroon-light); }
+  .btn-scan {
+    background: linear-gradient(135deg, var(--maroon), var(--maroon-light));
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 22px;
+    font-size: 0.96rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-scan:hover { opacity: 0.92; }
+  .samples { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
+  .samples span { font-size: 0.82rem; color: var(--muted); }
+  .sample-btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    border-radius: 7px;
+    padding: 5px 10px;
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+  .sample-btn:hover { border-color: var(--maroon-light); color: white; }
+  .hidden { display: none; }
+  .verdict-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .verdict-badge {
+    font-size: 1.15rem;
+    font-weight: 800;
+    padding: 7px 14px;
+    border-radius: 9px;
+    letter-spacing: 0.6px;
+  }
+  .verdict-PHISHING { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid var(--danger); }
+  .verdict-SUSPICIOUS { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid var(--warn); }
+  .verdict-LEGITIMATE { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid var(--safe); }
+  .prob-big { font-size: 1.75rem; font-weight: 800; }
+  .meter-bg { width: 100%; height: 11px; background: #1e293b; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+  .meter-fill { height: 100%; transition: width 0.35s ease; }
+  .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .meta-item { background: #090e1a; border: 1px solid #1e293b; border-radius: 8px; padding: 9px 11px; }
+  .meta-label { font-size: 0.73rem; color: var(--muted); text-transform: uppercase; }
+  .meta-val { font-size: 0.88rem; font-family: Consolas, monospace; margin-top: 3px; word-break: break-all; }
+  .note-box {
+    background: rgba(245, 158, 11, 0.12);
+    border-left: 3px solid var(--warn);
+    padding: 9px 12px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    color: #fde68a;
+    margin-bottom: 14px;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 780px) { .grid-2 { grid-template-columns: 1fr; } }
+  h2 { font-size: 1.02rem; margin: 0 0 10px 0; color: #f9fafb; }
+  .shap-row { margin-bottom: 9px; }
+  .shap-top { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 3px; }
+  .shap-bar-bg { height: 8px; background: #1e293b; border-radius: 999px; overflow: hidden; }
+  .shap-bar-pos { height: 100%; background: var(--danger); }
+  .shap-bar-neg { height: 100%; background: var(--safe); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #1f2937; }
+  th { color: var(--muted); font-weight: 600; }
+  td.mono { font-family: Consolas, monospace; text-align: right; }
+  .err { color: #fca5a5; margin-top: 10px; font-size: 0.88rem; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <div class="badge">ESILV CCC2</div>
+        <div>
+          <h1>PhishGuard AI — Pre-Click URL Scanner</h1>
+          <div class="subtitle">Real-time lexical URL classification without fetching untrusted webpage HTML</div>
+        </div>
+      </div>
+      <div id="modelPill" class="model-pill">Loading model stats...</div>
+    </div>
+
+    <div class="card">
+      <div class="mode-bar">
+        <span style="font-size: 0.82rem; color: var(--muted);">Detection Mode:</span>
+        <div class="mode-group">
+          <button type="button" class="mode-btn active" data-mode="scheme_agnostic">Pure Lexical (Scheme-Agnostic)</button>
+          <button type="button" class="mode-btn" data-mode="strict_https">Strict HTTPS Policy (With IsHTTPS)</button>
+        </div>
+      </div>
+
+      <form id="scanForm" class="scan-form">
+        <input id="urlInput" class="url-input" type="text" placeholder="Enter URL to inspect (e.g., http://www.youtube.com or http://192.168.1.45/paypal-login/verify.php)" required />
+        <button class="btn-scan" type="submit">Scan URL</button>
+      </form>
+      <div class="samples">
+        <span>Try examples:</span>
+        <button class="sample-btn" data-url="http://www.youtube.com">http://youtube.com (Legit)</button>
+        <button class="sample-btn" data-url="https://www.google.com">google.com (Legit)</button>
+        <button class="sample-btn" data-url="http://192.168.1.45/paypal-login/verify.php?id=99">IP PayPal Phish</button>
+        <button class="sample-btn" data-url="https://secure-account-verify-apple.xyz/signin?token=abc123">HTTPS Brand-Spoof Phish</button>
+        <button class="sample-btn" data-url="http://www.kuradox92.lima-city.de">Multi-Subdomain Phish</button>
+      </div>
+      <div id="errBox" class="err hidden"></div>
+    </div>
+
+    <div id="resultSection" class="hidden">
+      <div class="card">
+        <div class="verdict-row">
+          <div>
+            <span id="verdictBadge" class="verdict-badge">LEGITIMATE</span>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-size: 0.78rem; color: var(--muted);">PHISHING RISK PROBABILITY</div>
+            <div id="probText" class="prob-big">0.00%</div>
+          </div>
+        </div>
+        <div class="meter-bg"><div id="meterFill" class="meter-fill"></div></div>
+
+        <div id="pathNote" class="note-box hidden">
+          <strong>Dataset Domain-Shift Note:</strong> This URL includes a path or query string. Because legitimate entries in the PhiUSIIL training dataset are predominantly root URLs, non-root legitimate URLs (e.g., <code>domain.com/login</code>) may receive elevated risk scores under purely lexical training.
+        </div>
+
+        <div class="meta-grid">
+          <div class="meta-item"><div class="meta-label">Hostname</div><div id="metaHost" class="meta-val">-</div></div>
+          <div class="meta-item"><div class="meta-label">TLD</div><div id="metaTld" class="meta-val">-</div></div>
+          <div class="meta-item"><div class="meta-label">Path</div><div id="metaPath" class="meta-val">-</div></div>
+          <div class="meta-item"><div class="meta-label">Normalized URL</div><div id="metaNorm" class="meta-val">-</div></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Top TreeSHAP Feature Contributions</h2>
+          <div style="font-size: 0.78rem; color: var(--muted); margin-bottom: 10px;">
+            Red bars push prediction toward <strong>Phishing</strong>; green bars push toward <strong>Legitimate</strong>.
+          </div>
+          <div id="shapContainer"></div>
+        </div>
+
+        <div class="card">
+          <h2 id="featHeading">Extracted Lexical Features</h2>
+          <div style="max-height: 360px; overflow-y: auto;">
+            <table>
+              <thead><tr><th>Feature</th><th style="text-align:right;">Value</th></tr></thead>
+              <tbody id="featBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const form = document.getElementById("scanForm");
+  const urlInput = document.getElementById("urlInput");
+  const errBox = document.getElementById("errBox");
+  const resultSection = document.getElementById("resultSection");
+  let activeMode = "scheme_agnostic";
+  let modesInfo = {};
+
+  function updatePill() {
+    const info = modesInfo[activeMode];
+    if (!info) return;
+    const m = info.test_metrics || {};
+    document.getElementById("modelPill").textContent =
+      `${info.label} · Test PR-AUC: ${m.pr_auc ?? "-"} · F1: ${m.f1_phishing ?? "-"}`;
+  }
+
+  fetch("/api/health")
+    .then(r => r.json())
+    .then(d => {
+      modesInfo = d.modes || {};
+      updatePill();
+    })
+    .catch(() => {
+      document.getElementById("modelPill").textContent = "Model Ready";
+    });
+
+  document.querySelectorAll(".mode-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeMode = btn.dataset.mode;
+      updatePill();
+      if (urlInput.value.trim()) runScan(urlInput.value);
+    });
+  });
+
+  document.querySelectorAll(".sample-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      urlInput.value = btn.dataset.url;
+      runScan(btn.dataset.url);
+    });
+  });
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    runScan(urlInput.value);
+  });
+
+  async function runScan(url) {
+    errBox.classList.add("hidden");
+    try {
+      const resp = await fetch("/api/scan", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url, mode: activeMode })
+      });
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data.detail || "Scan failed");
+      renderResult(data);
+    } catch (err) {
+      errBox.textContent = err.message;
+      errBox.classList.remove("hidden");
+    }
+  }
+
+  function renderResult(data) {
+    resultSection.classList.remove("hidden");
+    const badge = document.getElementById("verdictBadge");
+    badge.textContent = data.verdict;
+    badge.className = `verdict-badge verdict-${data.verdict}`;
+
+    const pct = (data.phishing_probability * 100).toFixed(2);
+    document.getElementById("probText").textContent = `${pct}%`;
+
+    const fill = document.getElementById("meterFill");
+    fill.style.width = `${Math.max(2, Math.min(100, data.phishing_probability * 100))}%`;
+    fill.style.background =
+      data.verdict === "PHISHING" ? "var(--danger)" :
+      data.verdict === "SUSPICIOUS" ? "var(--warn)" : "var(--safe)";
+
+    document.getElementById("pathNote").classList.toggle("hidden", !data.has_path_shift_note);
+    document.getElementById("metaHost").textContent = data.parsed.hostname;
+    document.getElementById("metaTld").textContent = data.parsed.tld;
+    document.getElementById("metaPath").textContent = data.parsed.path;
+    document.getElementById("metaNorm").textContent = data.parsed.normalized_url;
+
+    const shapDiv = document.getElementById("shapContainer");
+    shapDiv.innerHTML = "";
+    const maxAbs = Math.max(...data.top_explanations.map(x => Math.abs(x.shap_contribution)), 0.01);
+    data.top_explanations.forEach(item => {
+      const w = Math.round((Math.abs(item.shap_contribution) / maxAbs) * 100);
+      const isRisk = item.shap_contribution > 0;
+      const sign = isRisk ? "+" : "";
+      shapDiv.innerHTML += `
+        <div class="shap-row">
+          <div class="shap-top">
+            <span><code>${item.feature}</code> = ${item.value}</span>
+            <span style="color:${isRisk ? "#fca5a5" : "#6ee7b7"}">${sign}${item.shap_contribution}</span>
+          </div>
+          <div class="shap-bar-bg">
+            <div class="${isRisk ? "shap-bar-pos" : "shap-bar-neg"}" style="width:${w}%"></div>
+          </div>
+        </div>`;
+    });
+
+    const entries = Object.entries(data.features);
+    document.getElementById("featHeading").textContent = `Extracted Lexical Features (${entries.length} Signals)`;
+    const tbody = document.getElementById("featBody");
+    tbody.innerHTML = "";
+    entries.forEach(([k, v]) => {
+      tbody.innerHTML += `<tr><td><code>${k}</code></td><td class="mono">${v}</td></tr>`;
+    });
+  }
+</script>
+</body>
+</html>

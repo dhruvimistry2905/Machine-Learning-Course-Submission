@@ -1,0 +1,91 @@
+{
+  "URL-Only (No URLSimilarityIndex, 21 num)": {
+    "Decision Tree (Tuned)": {
+      "best_params": {
+        "max_depth": 8,
+        "min_samples_leaf": 20
+      },
+      "tune_fit_seconds": 13.8
+    },
+    "k-NN (Distance-Weighted)": {
+      "best_params": {
+        "n_neighbors": 15,
+        "weights": "distance"
+      },
+      "tune_fit_seconds": 83.05
+    },
+    "Nystroem RBF-SVM (Calibrated)": {
+      "best_params": {
+        "n_components": 150,
+        "gamma": 0.05,
+        "C": 3.0
+      },
+      "tune_fit_seconds": 322.11
+    },
+    "Random Forest (Tuned)": {
+      "best_params": {
+        "n_estimators": 150,
+        "max_depth": 16,
+        "min_samples_leaf": 3
+      },
+      "tune_fit_seconds": 20.81
+    }
+  },
+  "URL-Only (22 numeric)": {
+    "Decision Tree (Tuned)": {
+      "best_params": {
+        "max_depth": 20,
+        "min_samples_leaf": 5
+      },
+      "tune_fit_seconds": 3.74
+    },
+    "k-NN (Distance-Weighted)": {
+      "best_params": {
+        "n_neighbors": 15,
+        "weights": "distance"
+      },
+      "tune_fit_seconds": 33.05
+    },
+    "Nystroem RBF-SVM (Calibrated)": {
+      "best_params": {
+        "n_components": 150,
+        "gamma": 0.05,
+        "C": 3.0
+      },
+      "tune_fit_seconds": 64.83
+    },
+    "Random Forest (Tuned)": {
+      "best_params": {
+        "n_estimators": 150,
+        "max_depth": null,
+        "min_samples_leaf": 2
+      },
+      "tune_fit_seconds": 15.13
+    }
+  },
+  "Full Tabular (50 num + TLD)": {
+    "Decision Tree (Tuned)": {
+      "best_params": {
+        "max_depth": 20,
+        "min_samples_leaf": 5
+      },
+      "tune_fit_seconds": 16.45
+    },
+    "Nystroem RBF-SVM (Calibrated)": {
+      "best_params": {
+        "n_components": 150,
+        "gamma": 0.02,
+        "C": 1.0
+      },
+      "tune_fit_seconds": 59.31
+    },
+    "Random Forest (Tuned)": {
+      "best_params": {
+        "n_estimators": 150,
+        "max_depth": 16,
+        "min_samples_leaf": 3
+      },
+      "tune_fit_seconds": 41.43
+    }
+  }
+}

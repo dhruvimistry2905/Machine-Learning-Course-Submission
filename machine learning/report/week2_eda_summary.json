@@ -1,0 +1,56 @@
+{
+  "split_stats": {
+    "total_rows": 235795,
+    "total_numeric_features": 50,
+    "categorical_features": [
+      "TLD"
+    ],
+    "url_only_features": 22,
+    "missing_values": 0,
+    "unique_domains": 220086,
+    "domains_with_multiple_urls": 5526,
+    "train_rows": 164658,
+    "val_rows": 35963,
+    "test_rows": 35174,
+    "train_phishing_rate": 0.426726912752493,
+    "val_phishing_rate": 0.43758863276144927,
+    "test_phishing_rate": 0.42485927105248195
+  },
+  "shortcut_stats": {
+    "www_prefix_rate_legit": 1.0,
+    "www_prefix_rate_phishing": 0.4166998747580553,
+    "https_rate_legit": 1.0,
+    "https_rate_phishing": 0.48797392690424685,
+    "url_similarity_mean_legit": 100.0,
+    "url_similarity_mean_phishing": 49.88303515307505
+  },
+  "top15_target_correlations": {
+    "URLSimilarityIndex": -0.8616,
+    "HasSocialNet": -0.7836,
+    "HasCopyrightInfo": -0.741,
+    "HasDescription": -0.6894,
+    "IsHTTPS": -0.6129,
+    "DomainTitleMatchScore": -0.5835,
+    "HasSubmitButton": -0.5811,
+    "IsResponsive": -0.5452,
+    "URLTitleMatchScore": -0.5437,
+    "SpacialCharRatioInURL": 0.5383,
+    "HasHiddenFields": -0.5077,
+    "HasFavicon": -0.492,
+    "CharContinuationRate": -0.4769,
+    "URLCharProb": -0.4664,
+    "HasTitle": -0.46
+  },
+  "collinear_pairs_gt_085": [
+    {
+      "feature_a": "URLLength",
+      "feature_b": "NoOfLettersInURL",
+      "pearson_r": 0.9731
+    },
+    {
+      "feature_a": "DomainTitleMatchScore",
+      "feature_b": "URLTitleMatchScore",
+      "pearson_r": 0.9659
+    }
+  ]
+}
